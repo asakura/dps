@@ -101,6 +101,10 @@ macro_rules! unit_newtype_common {
 
         #[cfg(any(test, feature = "approx"))]
         impl ::approx::RelativeEq for $ty {
+            fn default_relative_epsilon() -> f64 {
+                f64::default_relative_epsilon()
+            }
+
             fn default_max_relative() -> f64 {
                 f64::default_max_relative()
             }

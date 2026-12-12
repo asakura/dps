@@ -219,11 +219,11 @@ mod tests {
         let mem = Membrane::from_analysis(fo2, fn2, far, fco2)?;
         let c = mem.components(fo2);
 
-        assert_relative_eq!(c.o2(), fo2, epsilon = 1e-12);
-        assert_relative_eq!(c.n2(), fn2, epsilon = 1e-12);
-        assert_relative_eq!(c.ar(), far, epsilon = 1e-12);
-        assert_relative_eq!(c.co2(), fco2, epsilon = 1e-12);
-        assert_relative_eq!(c.sum(), 1.0, epsilon = 1e-12);
+        assert_relative_eq!(c.o2(), fo2);
+        assert_relative_eq!(c.n2(), fn2);
+        assert_relative_eq!(c.ar(), far);
+        assert_relative_eq!(c.co2(), fco2);
+        assert_relative_eq!(c.sum(), 1.0);
 
         Ok(())
     }
@@ -241,11 +241,7 @@ mod tests {
 
     #[test]
     fn typical_components_sum_to_one() {
-        assert_relative_eq!(
-            Membrane::typical().components(0.32).sum(),
-            1.0,
-            epsilon = 1e-12
-        );
+        assert_relative_eq!(Membrane::typical().components(0.32).sum(), 1.0,);
     }
 
     #[test]
@@ -262,10 +258,10 @@ mod tests {
         let c40 = mem.components(0.40);
 
         // N₂/Ar ratio must be identical at both FO₂ values
-        assert_relative_eq!(c32.n2() / c32.ar(), c40.n2() / c40.ar(), epsilon = 1e-9);
+        assert_relative_eq!(c32.n2() / c32.ar(), c40.n2() / c40.ar());
 
         // Components still sum to 1 at the new FO₂
-        assert_relative_eq!(c40.sum(), 1.0, epsilon = 1e-12);
+        assert_relative_eq!(c40.sum(), 1.0);
 
         Ok(())
     }

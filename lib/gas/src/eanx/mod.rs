@@ -196,7 +196,7 @@ impl<M: BlendMethod> EANxBlend<M> {
     /// use dps_units::Percent;
     /// # use approx::assert_relative_eq;
     /// let c = EANx::try_from(Percent::new(0.32).unwrap()).unwrap().components();
-    /// assert_relative_eq!(c.sum(), 1.0, epsilon = 1e-12);
+    /// assert_relative_eq!(c.sum(), 1.0);
     /// ```
     #[must_use]
     pub fn components(self) -> GasComponents {
@@ -270,7 +270,6 @@ impl<M: BlendMethod> EANxBlend<M> {
     /// assert_relative_eq!(
     ///     air.ppo2_at(Meters::new(30.0)).pressure(),
     ///     Bar::new(0.84604692375),
-    ///     epsilon = 1e-9
     /// );
     /// ```
     #[must_use]
@@ -318,7 +317,7 @@ impl<M: BlendMethod> EANxBlend<M> {
     ///
     /// // Normoxic air: no minimum depth
     /// let air = EANx::try_from(Percent::new(0.21).unwrap()).unwrap();
-    /// assert_relative_eq!(air.minimod_at(Bar::new(0.16)).depth(), Meters::new(0.0), epsilon = 1e-9);
+    /// assert_relative_eq!(air.minimod_at(Bar::new(0.16)).depth(), Meters::new(0.0));
     /// ```
     ///
     /// # Panics
@@ -345,7 +344,7 @@ impl<M: BlendMethod> EANxBlend<M> {
     /// # use approx::assert_relative_eq;
     /// // Air at any depth has END == actual depth
     /// let air = EANx::try_from(Percent::new(0.20946).unwrap()).unwrap();
-    /// assert_relative_eq!(air.end_at(Meters::new(30.0)).depth(), Meters::new(30.0), epsilon = 1e-6);
+    /// assert_relative_eq!(air.end_at(Meters::new(30.0)).depth(), Meters::new(30.0));
     ///
     /// // EANx 32 at 30 m has a shallower END than 30 m
     /// let ean32 = EANx::try_from(Percent::new(0.32).unwrap()).unwrap();
@@ -369,7 +368,7 @@ impl<M: BlendMethod> EANxBlend<M> {
     /// let end_limit = Meters::new(30.0);
     /// let mnd = ean32.mnd_at(end_limit);
     /// // end_at(mnd) recovers the limit
-    /// assert_relative_eq!(ean32.end_at(Meters::from(mnd)).depth(), end_limit, epsilon = 1e-6);
+    /// assert_relative_eq!(ean32.end_at(Meters::from(mnd)).depth(), end_limit);
     /// ```
     #[must_use]
     pub fn mnd_at(self, end_limit: Meters) -> MND {
@@ -389,7 +388,7 @@ impl<M: BlendMethod> EANxBlend<M> {
     /// # use approx::assert_relative_eq;
     /// // Air's EAD equals actual depth
     /// let air = EANx::try_from(Percent::new(0.20946).unwrap()).unwrap();
-    /// assert_relative_eq!(air.ead_at(Meters::new(30.0)).depth(), Meters::new(30.0), epsilon = 1e-6);
+    /// assert_relative_eq!(air.ead_at(Meters::new(30.0)).depth(), Meters::new(30.0));
     ///
     /// // Enriched air has shallower EAD (less N₂ → less decompression obligation)
     /// let ean32 = EANx::try_from(Percent::new(0.32).unwrap()).unwrap();
@@ -540,7 +539,7 @@ impl EANxBlend<PartialPressure> {
     /// assert_relative_eq!(f64::from(best.fo2()), 0.347, epsilon = 0.001);
     ///
     /// // Verify that ppO₂ at target depth equals the limit
-    /// assert_relative_eq!(best.ppo2_at(Meters::new(30.0)).pressure(), Bar::new(1.4), epsilon = 1e-9);
+    /// assert_relative_eq!(best.ppo2_at(Meters::new(30.0)).pressure(), Bar::new(1.4));
     /// ```
     pub fn best_mix(
         target_depth: Meters,
@@ -709,6 +708,10 @@ impl<M: BlendMethod + PartialEq> approx::AbsDiffEq for EANxBlend<M> {
 
 #[cfg(test)]
 impl<M: BlendMethod + PartialEq> approx::RelativeEq for EANxBlend<M> {
+    fn default_relative_epsilon() -> f64 {
+        f64::default_relative_epsilon()
+    }
+
     fn default_max_relative() -> f64 {
         f64::default_max_relative()
     }
@@ -794,11 +797,7 @@ mod tests {
 
         #[test]
         fn mod_at_clamps_to_zero_when_negative() -> Result<(), InvalidEANxError> {
-            assert_relative_eq!(
-                ean(1.0)?.mod_at(Bar::new(0.5)).depth(),
-                Meters::new(0.0),
-                epsilon = 1e-9
-            );
+            assert_relative_eq!(ean(1.0)?.mod_at(Bar::new(0.5)).depth(), Meters::new(0.0),);
 
             Ok(())
         }
@@ -828,7 +827,6 @@ mod tests {
             assert_relative_eq!(
                 ean(0.21)?.minimod_at(Bar::new(0.16)).depth(),
                 Meters::new(0.0),
-                epsilon = 1e-9
             );
 
             Ok(())
@@ -841,11 +839,7 @@ mod tests {
             let expected = (Bar::new(0.16) / fo2 - env.surface_pressure()).max(Bar::new(0.0))
                 * env.water_density();
 
-            assert_relative_eq!(
-                ean(0.10)?.minimod_at(Bar::new(0.16)).depth(),
-                expected,
-                epsilon = 1e-9
-            );
+            assert_relative_eq!(ean(0.10)?.minimod_at(Bar::new(0.16)).depth(), expected,);
 
             Ok(())
         }
@@ -894,7 +888,7 @@ mod tests {
             let double_depth = env.surface_pressure() * env.water_density();
             let at_double = ean(0.32)?.gas_density_at(double_depth);
 
-            assert_relative_eq!(at_double, surface * 2.0, epsilon = 1e-9);
+            assert_relative_eq!(at_double, surface * 2.0);
 
             Ok(())
         }
@@ -920,7 +914,6 @@ mod tests {
             assert_relative_eq!(
                 ean(0.32)?.cns_rate_at(Meters::new(32.5)),
                 CnsRatePerMinute::new(100.0 / 150.0),
-                epsilon = 1e-9
             );
 
             Ok(())
@@ -960,7 +953,7 @@ mod tests {
             let ppo2 = f64::from((depth / env.water_density() + env.surface_pressure()) * fo2);
             let expected = OTUPerMinute::new(((ppo2 - 0.5_f64) / 0.5).powf(0.83));
 
-            assert_relative_eq!(ean(0.32)?.otu_rate_at(depth), expected, epsilon = 1e-9);
+            assert_relative_eq!(ean(0.32)?.otu_rate_at(depth), expected);
 
             Ok(())
         }
@@ -977,7 +970,7 @@ mod tests {
             let expected_fo2 = ppo2_max / (depth / env.water_density() + env.surface_pressure());
             let best = EANx::best_mix(depth, ppo2_max, env)?;
 
-            assert_relative_eq!(f64::from(best.fo2()), expected_fo2.min(1.0), epsilon = 1e-9);
+            assert_relative_eq!(f64::from(best.fo2()), expected_fo2.min(1.0));
 
             Ok(())
         }
@@ -989,7 +982,7 @@ mod tests {
             let ppo2_max = Bar::new(1.4);
             let best = EANx::best_mix(depth, ppo2_max, env)?;
 
-            assert_relative_eq!(best.ppo2_at(depth).pressure(), ppo2_max, epsilon = 1e-9);
+            assert_relative_eq!(best.ppo2_at(depth).pressure(), ppo2_max);
 
             Ok(())
         }
@@ -1000,7 +993,7 @@ mod tests {
             let best =
                 EANx::best_mix(Meters::new(3.0), Bar::new(1.4), DiveEnvironment::standard())?;
 
-            assert_relative_eq!(f64::from(best.fo2()), 1.0, epsilon = 1e-9);
+            assert_relative_eq!(f64::from(best.fo2()), 1.0);
 
             Ok(())
         }

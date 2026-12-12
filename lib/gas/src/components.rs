@@ -99,7 +99,7 @@ impl GasComponents {
     /// use dps_units::Percent;
     /// # use approx::assert_relative_eq;
     /// let c = EANx::try_from(Percent::new(0.32).unwrap()).unwrap().components();
-    /// assert_relative_eq!(c.o2(), 0.32, epsilon = 1e-9);
+    /// assert_relative_eq!(c.o2(), 0.32);
     /// ```
     #[must_use]
     pub const fn o2(self) -> f64 {
@@ -168,7 +168,7 @@ impl GasComponents {
     /// use dps_units::Percent;
     /// # use approx::assert_relative_eq;
     /// let c = EANx::try_from(Percent::new(0.32).unwrap()).unwrap().components();
-    /// assert_relative_eq!(c.sum(), 1.0, epsilon = 1e-12);
+    /// assert_relative_eq!(c.sum(), 1.0);
     /// ```
     #[must_use]
     pub const fn sum(self) -> f64 {
@@ -236,7 +236,7 @@ mod tests {
 
         #[test]
         fn o2_returns_oxygen_fraction() -> Result<(), InvalidEANxError> {
-            assert_relative_eq!(air()?.o2(), 0.20946, epsilon = 1e-9);
+            assert_relative_eq!(air()?.o2(), 0.20946);
             Ok(())
         }
 
@@ -249,7 +249,7 @@ mod tests {
 
         #[test]
         fn ar_matches_noaa_air_composition() -> Result<(), InvalidEANxError> {
-            assert_relative_eq!(air()?.ar(), 0.00934, epsilon = 1e-4);
+            assert_relative_eq!(air()?.ar(), 0.00934);
             Ok(())
         }
 
@@ -269,7 +269,7 @@ mod tests {
 
         #[test]
         fn sum_equals_one_for_air() -> Result<(), InvalidEANxError> {
-            assert_relative_eq!(air()?.sum(), 1.0, epsilon = 1e-12);
+            assert_relative_eq!(air()?.sum(), 1.0);
             Ok(())
         }
     }
@@ -296,7 +296,6 @@ mod tests {
         assert_relative_eq!(
             air.narcotic(),
             AR_NARCOTIC_POTENCY.mul_add(air.ar(), air.n2()),
-            epsilon = 1e-12
         );
 
         Ok(())

@@ -33,7 +33,6 @@ fn clipboard_encode_decode_compute() -> Result<(), DiveEnvironmentError> {
     assert_relative_eq!(
         retrieved.absolute_pressure(depth),
         original.absolute_pressure(depth),
-        epsilon = 1e-9,
     );
 
     Ok(())
@@ -90,8 +89,8 @@ fn custom_environment_parse_and_roundtrip() -> Result<(), DiveEnvironmentError> 
     let env: DiveEnvironment = config.parse()?;
     let roundtripped: DiveEnvironment = env.to_string().parse()?;
 
-    assert_relative_eq!(env.surface_pressure(), Bar::new(0.90), epsilon = 1e-9);
-    assert_relative_eq!(env.water_density(), MetersPerBar::new(10.5), epsilon = 1e-9);
+    assert_relative_eq!(env.surface_pressure(), Bar::new(0.90));
+    assert_relative_eq!(env.water_density(), MetersPerBar::new(10.5));
     assert_eq!(roundtripped, env);
 
     Ok(())

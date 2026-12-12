@@ -48,8 +48,8 @@ pub trait BlendMethod: sealed::Sealed + Copy + fmt::Debug {
     /// use dps_gas::prelude::{BlendMethod, PartialPressure};
     /// # use approx::assert_relative_eq;
     /// let c = PartialPressure.components(0.32);
-    /// assert_relative_eq!(c.sum(), 1.0, epsilon = 1e-12);
-    /// assert_relative_eq!(c.o2(), 0.32, epsilon = 1e-9);
+    /// assert_relative_eq!(c.sum(), 1.0);
+    /// assert_relative_eq!(c.o2(), 0.32);
     /// ```
     fn components(&self, fo2: f64) -> GasComponents;
 

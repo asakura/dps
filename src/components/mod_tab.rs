@@ -407,9 +407,9 @@ mod tests {
 
             assert_eq!(cols.len(), 3);
 
-            assert_relative_eq!(cols[0], Bar::new(1.3), epsilon = 1e-9); // (5+0)*0.1+0.8
-            assert_relative_eq!(cols[1], Bar::new(1.4), epsilon = 1e-9); // (5+1)*0.1+0.8
-            assert_relative_eq!(cols[2], Bar::new(1.5), epsilon = 1e-9); // (5+2)*0.1+0.8
+            assert_relative_eq!(cols[0], Bar::new(1.3)); // (5+0)*0.1+0.8
+            assert_relative_eq!(cols[1], Bar::new(1.4)); // (5+1)*0.1+0.8
+            assert_relative_eq!(cols[2], Bar::new(1.5)); // (5+2)*0.1+0.8
         }
     }
 

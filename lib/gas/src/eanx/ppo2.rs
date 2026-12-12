@@ -58,7 +58,6 @@ impl PPO2 {
     /// assert_relative_eq!(
     ///     ean32.ppo2_at(Meters::new(33.44)).pressure(),
     ///     Bar::new(1.39986475328),
-    ///     epsilon = 1e-9
     /// );
     /// ```
     #[must_use]
@@ -177,6 +176,10 @@ impl approx::AbsDiffEq for PPO2 {
 }
 
 impl approx::RelativeEq for PPO2 {
+    fn default_relative_epsilon() -> f64 {
+        f64::default_relative_epsilon()
+    }
+
     fn default_max_relative() -> f64 {
         f64::default_max_relative()
     }
@@ -224,7 +227,7 @@ mod tests {
             let mod_depth = env.depth(ppo2_target / fo2);
             let p = ean(0.32)?.ppo2_at(mod_depth);
 
-            assert_relative_eq!(p.pressure(), ppo2_target, epsilon = 1e-9);
+            assert_relative_eq!(p.pressure(), ppo2_target);
 
             Ok(())
         }

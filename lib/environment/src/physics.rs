@@ -13,7 +13,6 @@
 //! assert_relative_eq!(
 //!     DiveEnvironment::standard().surface_pressure(),
 //!     Bar::new(1.013_25),
-//!     epsilon = 1e-9,
 //! );
 //! ```
 

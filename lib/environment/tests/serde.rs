@@ -15,9 +15,8 @@
 //!
 //! Note on float precision: values computed via `mul_add` chains (e.g. ocean
 //! preset water densities) can differ by ≤ 2 ULP after a JSON roundtrip due
-//! to `serde_json`'s float parser.  Preset tests use `assert_relative_eq!` with
-//! `epsilon = 1e-12`; tests on exact constants (standard, freshwater, custom)
-//! use exact equality.
+//! to `serde_json`'s float parser.  Preset tests use `assert_relative_eq!`;
+//! tests on exact constants (standard, freshwater, custom) use exact equality.
 
 use dps_environment::{DiveEnvironment, Lake, Ocean};
 use dps_units::{Bar, MetersPerBar};
@@ -58,13 +57,9 @@ mod dive_environment {
         let json = serde_json::to_string(&env)?;
         let parsed: DiveEnvironment = serde_json::from_str(&json)?;
 
-        assert_relative_eq!(
-            parsed.surface_pressure(),
-            env.surface_pressure(),
-            epsilon = 1e-12
-        );
+        assert_relative_eq!(parsed.surface_pressure(), env.surface_pressure(),);
 
-        assert_relative_eq!(parsed.water_density(), env.water_density(), epsilon = 1e-12);
+        assert_relative_eq!(parsed.water_density(), env.water_density());
 
         Ok(())
     }
@@ -75,13 +70,9 @@ mod dive_environment {
         let json = serde_json::to_string(&env)?;
         let parsed: DiveEnvironment = serde_json::from_str(&json)?;
 
-        assert_relative_eq!(
-            parsed.surface_pressure(),
-            env.surface_pressure(),
-            epsilon = 1e-12
-        );
+        assert_relative_eq!(parsed.surface_pressure(), env.surface_pressure(),);
 
-        assert_relative_eq!(parsed.water_density(), env.water_density(), epsilon = 1e-12);
+        assert_relative_eq!(parsed.water_density(), env.water_density());
 
         Ok(())
     }
