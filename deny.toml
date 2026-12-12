@@ -21,23 +21,6 @@ yanked = "warn"
 maximum-db-staleness = "P30D"
 unused-ignored-advisory = "warn"
 
-# Reached only through `vergen-gix` (build-time git metadata in build.rs),
-# not the `dps` binary's own code paths. Vetted as acceptable until upstream
-# bumps or replaces the affected crates.
-ignore = [
-    # `heapless` 0.8.0 unsoundness, pulled in by `faster-hex` 0.10 (via
-    # `gix-hash`).
-    { id = "RUSTSEC-2026-0574", reason = "heapless unsound; transitive via faster-hex/gix-hash" },
-    { id = "RUSTSEC-2026-0575", reason = "heapless unsound; transitive via faster-hex/gix-hash" },
-    { id = "RUSTSEC-2026-0576", reason = "heapless unsound; transitive via faster-hex/gix-hash" },
-    { id = "RUSTSEC-2026-0577", reason = "heapless unsound; transitive via faster-hex/gix-hash" },
-    { id = "RUSTSEC-2026-0578", reason = "heapless unsound; transitive via faster-hex/gix-hash" },
-    { id = "RUSTSEC-2026-0579", reason = "heapless unsound; transitive via faster-hex/gix-hash" },
-    { id = "RUSTSEC-2026-0580", reason = "heapless unsound; transitive via faster-hex/gix-hash" },
-    { id = "RUSTSEC-2026-0581", reason = "heapless unsound; transitive via faster-hex/gix-hash" },
-    { id = "RUSTSEC-2026-0582", reason = "heapless unsound; transitive via faster-hex/gix-hash" },
-]
-
 # https://embarkstudios.github.io/cargo-deny/checks/licenses/cfg.html
 [licenses]
 allow = [
@@ -101,11 +84,6 @@ version = "0.3.18"
 name = "syn"
 version = "3.0.3"
 
-# 0.10.1 is pinned by `gix-hash`; `gix-packetline` is on 2.0.0.
-[[bans.skip]]
-name = "faster-hex"
-version = "0.10.1"
-
 # 0.12.x / 0.9.x / 0.4.x are used by most of the graph (crossterm, gix,
 # dashmap, ...); `gix-parallel`/`gix-prompt` moved to
 # `parking_lot` 0.13.
@@ -161,7 +139,7 @@ allow = [
 # but never executed by our build.
 [[bans.build.bypass]]
 name = "gix"
-version = "0.90.0"
+version = "0.91.0"
 allow = [
     { path = "src/assets/init/hooks/applypatch-msg.sample", checksum = "1ae81b995a5c8c54582e1977084babed1e947a5a5c247ad29563142e432955ab" },
     { path = "src/assets/init/hooks/commit-msg.sample", checksum = "b1451a4c89ee4406ba56f003a7e3d142e24a7452861fddddc23bfc77163c8650" },
