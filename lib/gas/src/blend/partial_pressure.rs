@@ -53,43 +53,39 @@ mod tests {
 
     #[test]
     fn air_fractions_sum_to_one() {
-        assert_relative_eq!(
-            PartialPressure.components(f64::from(AIR_O2)).sum(),
-            1.0,
-            epsilon = 1e-12
-        );
+        assert_relative_eq!(PartialPressure.components(f64::from(AIR_O2)).sum(), 1.0,);
     }
 
     #[test]
     fn ean32_fractions_sum_to_one() {
-        assert_relative_eq!(PartialPressure.components(0.32).sum(), 1.0, epsilon = 1e-12);
+        assert_relative_eq!(PartialPressure.components(0.32).sum(), 1.0);
     }
 
     #[test]
     fn air_recovers_standard_air_composition() {
         let c = PartialPressure.components(f64::from(AIR_O2));
 
-        assert_relative_eq!(c.o2(), f64::from(AIR_O2), epsilon = 1e-9);
-        assert_relative_eq!(c.n2(), f64::from(AIR_N2), epsilon = 1e-6);
-        assert_relative_eq!(c.ar(), f64::from(AIR_AR), epsilon = 1e-6);
-        assert_relative_eq!(c.co2(), f64::from(AIR_CO2), epsilon = 1e-9);
+        assert_relative_eq!(c.o2(), f64::from(AIR_O2));
+        assert_relative_eq!(c.n2(), f64::from(AIR_N2));
+        assert_relative_eq!(c.ar(), f64::from(AIR_AR));
+        assert_relative_eq!(c.co2(), f64::from(AIR_CO2));
     }
 
     #[test]
     fn n2_ar_ratio_matches_air() {
         let c = PartialPressure.components(0.32);
-        assert_relative_eq!(c.n2() / c.ar(), AIR_N2 / AIR_AR, epsilon = 1e-6);
+        assert_relative_eq!(c.n2() / c.ar(), AIR_N2 / AIR_AR);
     }
 
     #[test]
     fn pure_o2_has_zero_diluent() {
         let c = PartialPressure.components(1.0);
 
-        assert_relative_eq!(c.o2(), 1.0, epsilon = 1e-12);
-        assert_relative_eq!(c.n2(), 0.0, epsilon = 1e-12);
-        assert_relative_eq!(c.ar(), 0.0, epsilon = 1e-12);
-        assert_relative_eq!(c.co2(), 0.0, epsilon = 1e-12);
-        assert_relative_eq!(c.other(), 0.0, epsilon = 1e-12);
+        assert_relative_eq!(c.o2(), 1.0);
+        assert_relative_eq!(c.n2(), 0.0);
+        assert_relative_eq!(c.ar(), 0.0);
+        assert_relative_eq!(c.co2(), 0.0);
+        assert_relative_eq!(c.other(), 0.0);
     }
 
     #[test]

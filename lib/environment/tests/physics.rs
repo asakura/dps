@@ -28,7 +28,6 @@ mod surface_pressure {
         assert_relative_eq!(
             DiveEnvironment::standard().surface_pressure(),
             Bar::new(1.013_25),
-            epsilon = 1e-9,
         );
     }
 
@@ -85,7 +84,6 @@ mod absolute_pressure {
         assert_relative_eq!(
             DiveEnvironment::standard().absolute_pressure(Meters::new(10.0)),
             Bar::new(expected_bar),
-            epsilon = 1e-6,
         );
     }
 
@@ -110,7 +108,6 @@ mod absolute_pressure {
         assert_relative_eq!(
             DiveEnvironment::ocean(Ocean::RedSea).absolute_pressure(Meters::new(30.0)),
             Bar::new(expected_bar),
-            epsilon = 1e-6,
         );
     }
 
@@ -139,21 +136,13 @@ mod depth_pressure_roundtrip {
     fn depth_pressure_roundtrip_is_identity(#[case] env: DiveEnvironment) {
         let depth = Meters::new(30.0);
 
-        assert_relative_eq!(
-            env.depth(env.absolute_pressure(depth)),
-            depth,
-            epsilon = 1e-9,
-        );
+        assert_relative_eq!(env.depth(env.absolute_pressure(depth)), depth,);
     }
 
     #[rstest]
     fn depth_at_surface_pressure_is_zero() {
         let env = DiveEnvironment::lake(Lake::Titicaca);
 
-        assert_relative_eq!(
-            env.depth(env.surface_pressure()),
-            Meters::new(0.0),
-            epsilon = 1e-9,
-        );
+        assert_relative_eq!(env.depth(env.surface_pressure()), Meters::new(0.0),);
     }
 }

@@ -57,7 +57,7 @@ impl MND {
     /// use dps_units::{Meters, Percent};
     /// # use approx::assert_relative_eq;
     /// let air = EANx::try_from(Percent::new(0.20946).unwrap()).unwrap();
-    /// assert_relative_eq!(air.mnd_at(Meters::new(30.0)).depth(), Meters::new(30.0), epsilon = 1e-9);
+    /// assert_relative_eq!(air.mnd_at(Meters::new(30.0)).depth(), Meters::new(30.0));
     /// ```
     #[must_use]
     pub const fn depth(self) -> Meters {
@@ -192,6 +192,10 @@ impl approx::AbsDiffEq for MND {
 }
 
 impl approx::RelativeEq for MND {
+    fn default_relative_epsilon() -> f64 {
+        f64::default_relative_epsilon()
+    }
+
     fn default_max_relative() -> f64 {
         f64::default_max_relative()
     }
@@ -235,7 +239,7 @@ mod tests {
         fn depth_accessor_returns_meters() -> Result<(), InvalidEANxError> {
             let m = ean(f64::from(AIR_O2))?.mnd_at(Meters::new(30.0));
 
-            assert_relative_eq!(m.depth(), Meters::new(30.0), epsilon = 1e-9);
+            assert_relative_eq!(m.depth(), Meters::new(30.0));
 
             Ok(())
         }
@@ -288,11 +292,7 @@ mod tests {
             let end_limit = Meters::new(30.0);
             let mnd = mix.mnd_at(end_limit);
 
-            assert_relative_eq!(
-                mix.end_at(Meters::from(mnd)).depth(),
-                end_limit,
-                epsilon = 1e-6
-            );
+            assert_relative_eq!(mix.end_at(Meters::from(mnd)).depth(), end_limit,);
 
             Ok(())
         }

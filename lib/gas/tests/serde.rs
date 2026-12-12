@@ -203,8 +203,8 @@ mod membrane {
         let orig_mix = EANxBlend::new(fo2, mem)?;
         let parsed_mix = EANxBlend::new(fo2, parsed)?;
 
-        assert_relative_eq!(orig_mix.fn2(), parsed_mix.fn2(), epsilon = 1e-12);
-        assert_relative_eq!(orig_mix.far(), parsed_mix.far(), epsilon = 1e-12);
+        assert_relative_eq!(orig_mix.fn2(), parsed_mix.fn2());
+        assert_relative_eq!(orig_mix.far(), parsed_mix.far());
 
         Ok(())
     }

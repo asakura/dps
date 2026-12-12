@@ -80,7 +80,7 @@ mod tests {
 
     #[test]
     fn fractions_sum_to_one() {
-        assert_relative_eq!(Psa.components(0.32).sum(), 1.0, epsilon = 1e-9);
+        assert_relative_eq!(Psa.components(0.32).sum(), 1.0);
     }
 
     #[test]
@@ -93,11 +93,7 @@ mod tests {
         let expected_ratio = AIR_AR / AIR_O2;
 
         for &fo2 in &[0.21_f64, 0.32, 0.40] {
-            assert_relative_eq!(
-                Psa.components(fo2).ar() / fo2,
-                expected_ratio,
-                epsilon = 1e-9
-            );
+            assert_relative_eq!(Psa.components(fo2).ar() / fo2, expected_ratio,);
         }
     }
 
@@ -123,7 +119,7 @@ mod tests {
             c.n2()
         );
 
-        assert_relative_eq!(c.sum(), 1.0, epsilon = 1e-9);
+        assert_relative_eq!(c.sum(), 1.0);
     }
 
     #[test]

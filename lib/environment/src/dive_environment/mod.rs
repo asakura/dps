@@ -113,11 +113,10 @@ impl DiveEnvironment {
     /// use approx::assert_relative_eq;
     ///
     /// let env = DiveEnvironment::standard();
-    /// assert_relative_eq!(env.surface_pressure(), Bar::new(1.013_25), epsilon = 1e-9);
+    /// assert_relative_eq!(env.surface_pressure(), Bar::new(1.013_25));
     /// assert_relative_eq!(
     ///     env.water_density(),
     ///     MetersPerBar::new(1e5 / (1025.0 * 9.806_65)),
-    ///     epsilon = 1e-9
     /// );
     /// ```
     #[must_use]
@@ -348,7 +347,6 @@ impl DiveEnvironment {
     /// assert_relative_eq!(
     ///     iso.water_density(),
     ///     DiveEnvironment::standard().water_density(),
-    ///     epsilon = 1e-9
     /// );
     /// ```
     pub fn with_salinity_at_temperature(
@@ -477,7 +475,6 @@ impl DiveEnvironment {
     /// assert_relative_eq!(
     ///     DiveEnvironment::standard().surface_pressure(),
     ///     Bar::new(1.013_25),
-    ///     epsilon = 1e-9
     /// );
     /// ```
     #[must_use]
@@ -496,7 +493,6 @@ impl DiveEnvironment {
     /// assert_relative_eq!(
     ///     DiveEnvironment::standard().water_density(),
     ///     MetersPerBar::new(1e5 / (1025.0 * 9.806_65)),
-    ///     epsilon = 1e-9
     /// );
     /// ```
     #[must_use]
@@ -522,7 +518,6 @@ impl DiveEnvironment {
     /// assert_relative_eq!(
     ///     env.absolute_pressure(Meters::new(0.0)),
     ///     env.surface_pressure(),
-    ///     epsilon = 1e-9
     /// );
     /// // Deeper means higher absolute pressure.
     /// assert!(env.absolute_pressure(Meters::new(30.0)) > env.surface_pressure());
@@ -549,7 +544,7 @@ impl DiveEnvironment {
     /// let env = DiveEnvironment::standard();
     /// let depth = Meters::new(30.0);
     /// // Roundtrip: depth → pressure → depth.
-    /// assert_relative_eq!(env.depth(env.absolute_pressure(depth)), depth, epsilon = 1e-9);
+    /// assert_relative_eq!(env.depth(env.absolute_pressure(depth)), depth);
     /// // Surface pressure or lower maps to the surface.
     /// assert_eq!(env.depth(env.surface_pressure()), Meters::new(0.0));
     /// ```
@@ -767,11 +762,10 @@ mod tests {
         fn standard_matches_legacy_constants() {
             let env = DiveEnvironment::standard();
 
-            assert_relative_eq!(env.surface_pressure(), Bar::new(1.013_25), epsilon = 1e-6);
+            assert_relative_eq!(env.surface_pressure(), Bar::new(1.013_25));
             assert_relative_eq!(
                 env.water_density(),
                 MetersPerBar::new(1e5 / (1025.0 * 9.806_65)),
-                epsilon = 1e-6
             );
         }
 
@@ -785,7 +779,6 @@ mod tests {
             assert_relative_eq!(
                 iso.water_density(),
                 DiveEnvironment::standard().water_density(),
-                epsilon = 1e-9
             );
 
             Ok(())
@@ -812,11 +805,7 @@ mod tests {
             let preset = DiveEnvironment::lake(Lake::Titicaca);
             let manual = DiveEnvironment::freshwater_at_altitude(Meters::new(3_812.0))?;
 
-            assert_relative_eq!(
-                preset.surface_pressure(),
-                manual.surface_pressure(),
-                epsilon = 1e-6
-            );
+            assert_relative_eq!(preset.surface_pressure(), manual.surface_pressure(),);
 
             Ok(())
         }
@@ -975,7 +964,6 @@ mod tests {
             assert_relative_eq!(
                 env.water_density(),
                 DiveEnvironment::standard().water_density(),
-                epsilon = 1e-9
             );
 
             Ok(())
@@ -1042,11 +1030,7 @@ mod tests {
             let elevated = red_sea.with_altitude(Meters::new(500.0))?;
 
             assert!(elevated.surface_pressure() < red_sea.surface_pressure());
-            assert_relative_eq!(
-                elevated.water_density(),
-                red_sea.water_density(),
-                epsilon = 1e-9
-            );
+            assert_relative_eq!(elevated.water_density(), red_sea.water_density(),);
 
             Ok(())
         }
@@ -1128,7 +1112,7 @@ mod tests {
             let env = DiveEnvironment::standard();
             let d = Meters::new(30.0);
 
-            assert_relative_eq!(env.depth(env.absolute_pressure(d)), d, epsilon = 1e-9);
+            assert_relative_eq!(env.depth(env.absolute_pressure(d)), d);
         }
 
         #[rstest]
@@ -1136,7 +1120,7 @@ mod tests {
             let env = DiveEnvironment::freshwater_at_altitude(Meters::new(2_000.0))?;
             let d = Meters::new(18.0);
 
-            assert_relative_eq!(env.depth(env.absolute_pressure(d)), d, epsilon = 1e-9);
+            assert_relative_eq!(env.depth(env.absolute_pressure(d)), d);
 
             Ok(())
         }
