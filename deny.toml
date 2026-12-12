@@ -189,6 +189,20 @@ allow = [
     { path = "scripts/unicode.py", checksum = "9077055015a6645b5bd44bd7752c88dddf1acee929537d037f2aff002af9c514" },
 ]
 
+[[bans.build.bypass]]
+name = "granit-parser"
+version = "3.0.1"
+allow = [
+    { path = "cargo_update.sh", checksum = "9fe81466257fd79ebe6271cfb2ec0f3b9204bf620efc61069010b258edc944df" },
+]
+
+[[bans.build.bypass]]
+name = "serde-saphyr"
+version = "3.0.0"
+allow = [
+    { path = "cargo_update.sh", checksum = "9fe81466257fd79ebe6271cfb2ec0f3b9204bf620efc61069010b258edc944df" },
+]
+
 # https://embarkstudios.github.io/cargo-deny/checks/sources/cfg.html
 [sources]
 unknown-registry = "deny"
